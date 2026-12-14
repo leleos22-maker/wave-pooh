@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1b1026">
+  <meta name="description" content="WAVE POOH — sua música, do seu jeito.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <title>WAVE POOH</title>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="brand-mark">〰</span><span>WAVE <b>POOH</b></span></div>
+    <button id="profile" class="round" aria-label="Perfil">♪</button>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <p class="eyebrow">SUA TRILHA, SUAS REGRAS</p>
+      <h1>O som que combina<br>com você.</h1>
+      <p class="muted">Busque músicas online ou adicione arquivos do seu aparelho.</p>
+      <label class="primary add-button">＋ Adicionar músicas
+        <input id="filePicker" type="file" accept="audio/*" multiple hidden>
+      </label>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>Tocadas recentemente</h2><span class="muted" id="trackCount">0 faixas</span></div>
+      <div id="tracks" class="track-list">
+        <div class="empty"><div class="empty-icon">♫</div><b>Sua biblioteca começa aqui</b><span>Toque em “Adicionar músicas” para escolher arquivos do seu aparelho.</span></div>
+      </div>
+    </section>
+
+    <section class="section playlists">
+      <div class="section-head"><h2>Minhas playlists</h2><span class="muted" id="playlistCount">0 playlists</span></div>
+      <form id="playlistForm" class="search">
+        <input id="playlistName" type="text" maxlength="40" placeholder="Nome da nova playlist" aria-label="Nome da nova playlist">
+        <button class="round search-btn" type="submit" aria-label="Criar playlist">＋</button>
+      </form>
+      <div id="playlists" class="playlist-list"><span class="muted small">Crie sua primeira playlist!</span></div>
+      <div id="playlistTracks" class="online-results"></div>
+    </section>
+
+    <section class="section online">
+      <div class="section-head"><h2>Buscar músicas</h2><span class="tag">Audius · Archive · ccMixter</span></div>
+      <p class="muted small">Pesquise em fontes de áudio. O WAVE POOH só tenta tocar arquivos de áudio diretos e compatíveis; cada catálogo tem disponibilidade e licenças próprias.</p>
+      <form id="searchForm" class="search">
+        <input id="searchInput" type="search" placeholder="Buscar artista ou música" aria-label="Buscar artista ou música">
+        <button class="round search-btn" aria-label="Buscar">⌕</button>
+      </form>
+      <div id="onlineResults" class="online-results"><span class="muted small">Digite o nome de uma música, artista ou estilo musical.</span></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active"><span>⌂</span>Início</button>
+    <button class="nav-item" id="goSearch"><span>⌕</span>Buscar</button>
+    <button class="nav-item" id="goLibrary"><span>▤</span>Biblioteca</button>
+  </nav>
+
+  <footer class="player" id="player">
+    <div class="now">
+      <div class="cover" id="cover">♫</div>
+      <div class="now-text"><b id="nowTitle">Nenhuma música</b><span id="nowArtist">Escolha uma faixa</span></div>
+    </div>
+    <div class="controls">
+      <button id="prev" aria-label="Anterior">|◀</button>
+      <button id="play" class="play" aria-label="Reproduzir">▶</button>
+      <button id="next" aria-label="Próxima">▶|</button>
+    </div>
+    <div class="progress-wrap"><span id="currentTime">0:00</span><input id="progress" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div>
+    <audio id="audio"></audio>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
