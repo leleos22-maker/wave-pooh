@@ -296,7 +296,7 @@ function renderOnlineResults(items, base) {
 }
 
 
-// Internet Archive: somente arquivos de áudio com licença Creative Commons ou domínio público.
+// Internet Archive: aceita apenas licenças livres identificáveis nos metadados.
 const ARCHIVE_SEARCH = 'https://archive.org/advancedsearch.php';
 const ARCHIVE_META = 'https://archive.org/metadata/';
 function archiveAudioFile(files) {
@@ -325,14 +325,26 @@ async function searchInternetArchive(query, signal) {
   if (!response.ok) throw new Error(`Archive HTTP ${response.status}`);
   const payload = await response.json();
   const docs = payload.response?.docs || [];
-  const records = await Promise.all(docs.slice(0,12).map(async doc => {
+  const records = await Promise.all(docs.slice(0,20).map(async doc => {
     try {
       const res = await fetch(`${ARCHIVE_META}${encodeURIComponent(doc.identifier)}`, {signal, headers:{Accept:'application/json'}});
       if (!res.ok) return null;
       const meta = await res.json();
       const md = meta.metadata || {};
-      const license = String(md.licenseurl || md.rights || '').trim();
-      if (!/(creativecommons\.org\/(licenses|publicdomain|zero)|public domain|cc0)/i.test(license)) return null;
+      // O Archive usa campos diferentes conforme o item: licenseurl, rights ou license.
+      // Só aceitamos declarações explícitas de CC ou domínio público; 'rights reserved' fica de fora.
+      const licenseValues = [md.licenseurl, md.rights, md.license]
+        .flatMap(value => Array.isArray(value) ? value : [value])
+        .filter(value => value != null && String(value).trim());
+      const license = licenseValues.map(value => String(value).trim()).join(' · ');
+      const hasFreeLicense = licenseValues.some(value => {
+        const text = String(value).toLowerCase();
+        const ccUrl = /creativecommons\.org\/(licenses|publicdomain|zero)\//i.test(text);
+        const ccName = /creative commons/i.test(text) && /(attribution|by-sa|by-nc|by-nd|share.?alike|non.?commercial|no.?derivatives|zero)/i.test(text);
+        const publicDomain = /public domain|dom[ií]nio p[uú]blico|cc0|pdm 1\.0/i.test(text);
+        return ccUrl || ccName || publicDomain;
+      });
+      if (!hasFreeLicense) return null;
       const file = archiveAudioFile(meta.files);
       if (!file) return null;
       return {
