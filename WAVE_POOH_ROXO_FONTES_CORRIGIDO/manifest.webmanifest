@@ -1,0 +1,10 @@
+{
+  "name": "WAVE POOH",
+  "short_name": "WAVE POOH",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#1b1026",
+  "theme_color": "#1b1026",
+  "description": "Sua música, do seu jeito.",
+  "icons": []
+}
