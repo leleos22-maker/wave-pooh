@@ -1,0 +1,11 @@
+WAVE POOH — tema roxo + Audius + Internet Archive + ccMixter
+
+Esta versão mantém o Audius, playlists e arquivos locais offline. A pesquisa inclui Internet Archive e ccMixter. O YouTube foi removido: não há player de vídeo nem campo de chave da API do YouTube.
+
+ccMixter: usa a Query API documentada pelo projeto e tenta reproduzir apenas links diretos de áudio devolvidos pelo template links_stream. A disponibilidade pode variar; resultados sem URL direta de áudio são ignorados. Confira a licença e atribuição na página original antes de reutilizar qualquer faixa.
+
+Internet Archive: filtra arquivos de áudio reproduzíveis e itens com informação de licença livre/domínio público. Nem todo artista ou faixa comercial estará disponível.
+
+Apple Music não foi ativado nesta versão: a reprodução exige MusicKit, configuração de desenvolvedor e autenticação do assinante. Não é uma fonte genérica de MP3.
+
+Para publicar: extraia os arquivos e envie-os pelo deploy manual no mesmo site Netlify do WAVE POOH. Guarde o ZIP anterior para poder voltar. Playlists e arquivos locais ficam neste navegador/aparelho; não são sincronizados.
